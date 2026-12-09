@@ -1,0 +1,83 @@
+{
+  "dataset": "Mice Protein Expression (UCI ID 342)",
+  "rows": 1080,
+  "mice": 72,
+  "protein_features": 77,
+  "classes": [
+    "c-CS-m",
+    "c-CS-s",
+    "c-SC-m",
+    "c-SC-s",
+    "t-CS-m",
+    "t-CS-s",
+    "t-SC-m",
+    "t-SC-s"
+  ],
+  "class_counts_rows": {
+    "c-CS-m": 150,
+    "c-CS-s": 135,
+    "c-SC-m": 150,
+    "c-SC-s": 135,
+    "t-CS-m": 135,
+    "t-CS-s": 105,
+    "t-SC-m": 135,
+    "t-SC-s": 135
+  },
+  "class_counts_mice": {
+    "c-CS-m": 10,
+    "c-CS-s": 9,
+    "c-SC-m": 10,
+    "c-SC-s": 9,
+    "t-CS-m": 9,
+    "t-CS-s": 7,
+    "t-SC-m": 9,
+    "t-SC-s": 9
+  },
+  "missing_values": 1396,
+  "negative_values": 1,
+  "train_test": {
+    "train_rows": 810,
+    "test_rows": 270,
+    "train_mice": 54,
+    "test_mice": 18,
+    "mouse_overlap": 0
+  },
+  "default_model": "SVM (RBF)",
+  "model_metrics": [
+    {
+      "model": "Random Forest",
+      "cv_f1_macro_mean": 0.46609045807986504,
+      "cv_f1_macro_std": 0.07643536692308664,
+      "test_accuracy": 0.7037037037037037,
+      "test_balanced_accuracy": 0.7138888888888889,
+      "test_precision_macro": 0.7664546164868955,
+      "test_recall_macro": 0.7138888888888889,
+      "test_f1_macro": 0.6909076254191143,
+      "test_roc_auc_ovr": 0.9404394290123457,
+      "test_accuracy_per_mouse": 0.7777777777777778,
+      "best_params": {
+        "model__max_depth": null,
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 2
+      }
+    },
+    {
+      "model": "SVM (RBF)",
+      "cv_f1_macro_mean": 0.4971912230365857,
+      "cv_f1_macro_std": 0.06887045680968515,
+      "test_accuracy": 0.7851851851851852,
+      "test_balanced_accuracy": 0.7875000000000001,
+      "test_precision_macro": 0.8262170099885469,
+      "test_recall_macro": 0.7875000000000001,
+      "test_f1_macro": 0.7586087924867124,
+      "test_roc_auc_ovr": 0.9450266203703703,
+      "test_accuracy_per_mouse": 0.7777777777777778,
+      "best_params": {
+        "model__C": 1,
+        "model__gamma": "scale"
+      }
+    }
+  ],
+  "validation": "5-fold StratifiedGroupKFold on derived mouse-individual groups (MouseID prefix before final underscore); model selection by mean CV macro-F1",
+  "seed": 42
+}

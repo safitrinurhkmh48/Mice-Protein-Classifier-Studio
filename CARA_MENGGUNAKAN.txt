@@ -1,0 +1,34 @@
+MICE PROTEIN CLASSIFIER STUDIO — PANDUAN WINDOWS (REVISI)
+
+PERSIAPAN
+- Python 3.13 harus sudah terpasang.
+- Koneksi internet diperlukan saat dependensi diinstal pertama kali.
+- Ekstrak ZIP ke folder baru, jangan jalankan dari dalam ZIP.
+
+MENJALANKAN
+1. Buka folder Mice_Protein_Classifier_Final_Revisi.
+2. Klik dua kali jalankan_windows.bat.
+3. Tunggu virtual environment dan library disiapkan.
+4. Browser akan terbuka otomatis. Jika tidak, buka URL yang muncul di terminal.
+5. Jangan tutup terminal selama aplikasi digunakan.
+6. Tekan Ctrl+C di terminal untuk menghentikan aplikasi.
+
+FITUR
+- Beranda: gambaran proyek dan performa RF vs SVM.
+- Prediksi: pilih Random Forest atau SVM (RBF).
+- Input satu sampel: isi 77 nilai protein melalui form web; gunakan koma sebagai pemisah desimal; muat contoh holdout dari delapan kelas untuk demo dan lihat kelas sebenarnya.
+- Input banyak sampel: CSV opsional dengan 77 kolom fitur.
+- Toggle perbandingan: jalankan kedua algoritma pada input yang sama.
+- Eksplorasi: distribusi kelas, missing values, profil protein, dan cuplikan data.
+- Evaluasi: CV Macro-F1 sebagai hasil utama; metrik holdout, confusion matrix per pengukuran/per individu, ROC-AUC OvR per pengukuran/per individu, fold CV, dan permutation importance.
+- Metodologi: preprocessing, Group CV, tuning, dan pembagian data.
+
+CATATAN
+- CSV bukan satu-satunya cara memasukkan data. Form manual tersedia untuk satu sampel.
+- Form manual tetap memiliki 77 field karena model dilatih menggunakan 77 fitur protein.
+- Nilai kosong parsial ditangani oleh median imputation dalam pipeline.
+- Tampilan aplikasi menggunakan koma desimal; CSV menggunakan titik desimal.
+- Label sebenarnya hanya ditampilkan untuk contoh holdout berlabel atau CSV yang menyertakan kolom class.
+- Nilai negatif tidak otomatis ditolak; dataset asli mempunyai setidaknya satu nilai negatif.
+- Jangan tutup terminal ketika aplikasi masih digunakan.
+- Jika 8501 sudah terpakai, Streamlit mungkin menggunakan port lain. Gunakan alamat yang tertulis di terminal.
